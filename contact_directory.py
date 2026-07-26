@@ -37,7 +37,7 @@ class Contact:
     def get_email(self):
         return self.__email
 
-Child Class
+#Child Class
 class PersonalContact(Contact):
 
     def __init__(self, name, phone, email, category):
@@ -84,3 +84,65 @@ class ContactDirectory(ContactOperations):
 
     def search_contact(self):
         search_name = input("Enter name to search: ")
+
+        for contact in self.contacts:
+            if contact.get_name().lower() == search_name.lower():
+                print("\nContact Found!")
+                print("Name:", contact.get_name())
+                print("Phone:", contact.get_phone())
+                print("Email:", contact.get_email())
+                print("Category:", contact.get_category())
+                return
+
+        print("Contact not found.")
+
+    def display_contacts(self):
+        if not self.contacts:
+            print("\nNo contacts available.")
+            return
+
+        print("\n--- Contact List ---")
+
+        for contact in self.contacts:
+            print(
+                f"Name: {contact.get_name()} | "
+                f"Phone: {contact.get_phone()} | "
+                f"Email: {contact.get_email()} | "
+                f"Category: {contact.get_category()}"
+            )
+
+
+# Main Program
+def main():
+
+    directory = ContactDirectory()
+
+    while True:
+
+        print("\n===== CONTACT DIRECTORY =====")
+        print("1. Add Contact")
+        print("2. Search Contact")
+        print("3. View Contacts")
+        print("4. Exit")
+
+        choice = input("Enter your choice: ")
+
+        if choice == "1":
+            directory.add_contact()
+
+        elif choice == "2":
+            directory.search_contact()
+
+        elif choice == "3":
+            directory.display_contacts()
+
+        elif choice == "4":
+            print("Thank you for using Contact Directory.")
+            break
+
+        else:
+            print("Invalid choice. Please try again.")
+
+
+if __name__ == "__main__":
+    main()
